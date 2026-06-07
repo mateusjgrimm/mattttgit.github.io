@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atividades Roblox — Vendas de Atividades</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple-deep: #0d0010;
+    --purple-dark: #1a0025;
+    --purple-mid: #3d0066;
+    --purple-main: #7b00cc;
+    --purple-bright: #a020f0;
+    --purple-neon: #bf5fff;
+    --purple-glow: #d580ff;
+    --white: #f0e6ff;
+    --black: #05000a;
+    --gold: #ffd700;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ===== NOISE OVERLAY ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ===== LIGHTNING BG ===== */
+  .bg-lightning {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .bg-lightning::before, .bg-lightning::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: pulse-glow 4s ease-in-out infinite alternate;
+  }
+
+  .bg-lightning::before {
+    width: 600px; height: 600px;
+    left: -200px; top: -100px;
+    background: radial-gradient(circle, rgba(123,0,204,0.35) 0%, transparent 70%);
+    animation-delay: 0s;
+  }
+
+  .bg-lightning::after {
+    width: 500px; height: 500px;
+    right: -150px; bottom: -100px;
+    background: radial-gradient(circle, rgba(160,32,240,0.3) 0%, transparent 70%);
+    animation-delay: -2s;
+  }
+
+  @keyframes pulse-glow {
+    0%   { opacity: 0.6; transform: scale(1); }
+    100% { opacity: 1;   transform: scale(1.15); }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px 40px;
+    overflow: hidden;
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(123,0,204,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(123,0,204,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: grid-move 20s linear infinite;
+  }
+
+  @keyframes grid-move {
+    0%   { background-position: 0 0; }
+    100% { background-position: 60px 60px; }
+  }
+
+  .badge-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(123,0,204,0.2);
+    border: 1px solid rgba(191,95,255,0.4);
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--purple-glow);
+    margin-bottom: 28px;
+    animation: fade-down 0.6s ease both;
+  }
+
+  .badge-top span { width: 6px; height: 6px; background: var(--purple-neon); border-radius: 50%; display: inline-block; animation: blink 1.2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  .hero-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    animation: fade-down 0.7s ease 0.1s both;
+    filter: drop-shadow(0 0 20px var(--purple-main));
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 10vw, 7.5rem);
+    line-height: 0.9;
+    letter-spacing: 4px;
+    animation: fade-down 0.8s ease 0.15s both;
+  }
+
+  .hero h1 .line1 {
+    display: block;
+    color: var(--white);
+    text-shadow: 0 0 40px rgba(191,95,255,0.5), 0 0 80px rgba(123,0,204,0.4);
+  }
+
+  .hero h1 .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--purple-bright) 0%, var(--purple-neon) 50%, var(--purple-glow) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 30px rgba(160,32,240,0.8));
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: rgba(240,230,255,0.7);
+    margin: 16px 0 36px;
+    animation: fade-down 0.8s ease 0.25s both;
+  }
+
+  .hero-sub::before, .hero-sub::after {
+    content: '✦';
+    color: var(--purple-neon);
+    margin: 0 12px;
+  }
+
+  .cta-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fade-up 0.9s ease 0.4s both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--purple-main), var(--purple-bright));
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 36px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 30px rgba(123,0,204,0.6), inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.15));
+    transition: opacity 0.3s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 0 50px rgba(160,32,240,0.9), 0 10px 30px rgba(0,0,0,0.4);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--purple-glow);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 13px 36px;
+    border-radius: 4px;
+    border: 2px solid rgba(191,95,255,0.5);
+    transition: all 0.2s;
+    backdrop-filter: blur(8px);
+    background: rgba(123,0,204,0.1);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--purple-neon);
+    background: rgba(123,0,204,0.25);
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px rgba(191,95,255,0.3);
+  }
+
+  /* ===== STATS BAR ===== */
+  .stats-bar {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    background: rgba(13,0,16,0.8);
+    border-top: 1px solid rgba(123,0,204,0.4);
+    border-bottom: 1px solid rgba(123,0,204,0.4);
+    backdrop-filter: blur(20px);
+  }
+
+  .stat-item {
+    flex: 1;
+    min-width: 150px;
+    padding: 24px 20px;
+    text-align: center;
+    border-right: 1px solid rgba(123,0,204,0.25);
+    transition: background 0.2s;
+  }
+
+  .stat-item:last-child { border-right: none; }
+  .stat-item:hover { background: rgba(123,0,204,0.1); }
+
+  .stat-icon { font-size: 1.5rem; margin-bottom: 6px; }
+
+  .stat-value {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--purple-neon);
+    display: block;
+    text-shadow: 0 0 20px rgba(191,95,255,0.7);
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(240,230,255,0.5);
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--purple-neon);
+    background: rgba(123,0,204,0.15);
+    border: 1px solid rgba(123,0,204,0.4);
+    padding: 4px 16px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    letter-spacing: 3px;
+    text-shadow: 0 0 40px rgba(123,0,204,0.4);
+  }
+
+  .section-title em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--purple-bright), var(--purple-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ===== GAMES SECTION ===== */
+  .games-section {
+    padding: 100px 20px;
+  }
+
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .game-card {
+    position: relative;
+    padding: 36px 28px;
+    background: rgba(10,0,15,0.9);
+    border: 1px solid rgba(123,0,204,0.2);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    group: true;
+  }
+
+  .game-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(123,0,204,0.08) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .game-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--purple-bright), transparent);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .game-card:hover {
+    border-color: rgba(160,32,240,0.6);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(123,0,204,0.25);
+  }
+
+  .game-card:hover::before { opacity: 1; }
+  .game-card:hover::after  { transform: scaleX(1); }
+
+  .game-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    color: rgba(191,95,255,0.4);
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .game-emoji { font-size: 2.4rem; margin-bottom: 14px; display: block; }
+
+  .game-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    color: var(--white);
+    transition: color 0.2s;
+  }
+
+  .game-card:hover .game-title { color: var(--purple-neon); }
+
+  .game-desc {
+    font-size: 0.9rem;
+    color: rgba(240,230,255,0.55);
+    line-height: 1.6;
+    font-weight: 500;
+  }
+
+  .game-tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    background: rgba(123,0,204,0.2);
+    color: var(--purple-neon);
+    border: 1px solid rgba(123,0,204,0.35);
+  }
+
+  /* ===== FEATURES ===== */
+  .features-section {
+    padding: 80px 20px;
+    background: rgba(13,0,16,0.6);
+    border-top: 1px solid rgba(123,0,204,0.15);
+    border-bottom: 1px solid rgba(123,0,204,0.15);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .feature-card {
+    text-align: center;
+    padding: 40px 24px;
+    border: 1px solid rgba(123,0,204,0.2);
+    border-radius: 4px;
+    background: rgba(13,0,20,0.8);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at center, rgba(123,0,204,0.08) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .feature-card:hover { border-color: rgba(160,32,240,0.5); transform: translateY(-6px); box-shadow: 0 20px 50px rgba(123,0,204,0.2); }
+  .feature-card:hover::before { opacity: 1; }
+
+  .feature-icon { font-size: 2.5rem; margin-bottom: 16px; display: block; filter: drop-shadow(0 0 10px rgba(191,95,255,0.6)); }
+  .feature-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 2px; margin-bottom: 8px; color: var(--white); }
+  .feature-desc { font-size: 0.88rem; color: rgba(240,230,255,0.5); line-height: 1.6; }
+
+  /* ===== HOW IT WORKS ===== */
+  .how-section { padding: 100px 20px; }
+
+  .steps-list {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    padding: 32px 0;
+    border-bottom: 1px solid rgba(123,0,204,0.12);
+    position: relative;
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    font-weight: 900;
+    color: var(--purple-neon);
+    background: rgba(123,0,204,0.15);
+    border: 1px solid rgba(123,0,204,0.4);
+    width: 44px; height: 44px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 1px;
+    box-shadow: 0 0 20px rgba(123,0,204,0.3);
+  }
+
+  .step-content h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  .step-content p {
+    font-size: 0.9rem;
+    color: rgba(240,230,255,0.55);
+    line-height: 1.7;
+  }
+
+  /* ===== DISCORD CTA ===== */
+  .discord-section {
+    padding: 100px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .discord-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(88,101,242,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .discord-card {
+    max-width: 680px;
+    margin: 0 auto;
+    background: rgba(10,0,16,0.95);
+    border: 1px solid rgba(88,101,242,0.35);
+    border-radius: 8px;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(88,101,242,0.12), 0 40px 80px rgba(0,0,0,0.5);
+  }
+
+  .discord-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #5865f2, var(--purple-bright), #5865f2, transparent);
+  }
+
+  .discord-logo { font-size: 3.5rem; margin-bottom: 16px; display: block; filter: drop-shadow(0 0 20px rgba(88,101,242,0.8)); }
+
+  .discord-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.6rem;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+    text-shadow: 0 0 30px rgba(88,101,242,0.5);
+  }
+
+  .discord-sub {
+    font-size: 1rem;
+    color: rgba(240,230,255,0.6);
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .btn-discord {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #5865f2;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 44px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    box-shadow: 0 0 40px rgba(88,101,242,0.5);
+  }
+
+  .btn-discord:hover {
+    background: #4752c4;
+    transform: translateY(-3px);
+    box-shadow: 0 0 60px rgba(88,101,242,0.7), 0 16px 40px rgba(0,0,0,0.4);
+  }
+
+  .discord-note {
+    margin-top: 20px;
+    font-size: 0.8rem;
+    color: rgba(240,230,255,0.35);
+    letter-spacing: 1px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    position: relative;
+    z-index: 1;
+    background: rgba(5,0,10,0.98);
+    border-top: 1px solid rgba(123,0,204,0.2);
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+    background: linear-gradient(90deg, var(--purple-main), var(--purple-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .footer-tagline {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(240,230,255,0.3);
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 40px;
+    background: rgba(5,0,10,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(123,0,204,0.2);
+  }
+
+  .nav-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 4px;
+    background: linear-gradient(90deg, var(--purple-bright), var(--purple-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(240,230,255,0.6);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--purple-neon); }
+
+  .nav-cta {
+    background: rgba(123,0,204,0.2);
+    border: 1px solid rgba(123,0,204,0.5);
+    color: var(--purple-neon) !important;
+    padding: 6px 18px;
+    border-radius: 3px;
+    transition: all 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: rgba(123,0,204,0.4) !important;
+    color: #fff !important;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fade-down {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 400px;
+    margin: 0 auto 60px;
+    opacity: 0.4;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--purple-main), transparent);
+  }
+
+  .divider span { color: var(--purple-neon); font-size: 1rem; }
+
+  @media (max-width: 640px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .games-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-lightning"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">ATIVIDADES ROBLOX</div>
+  <ul class="nav-links">
+    <li><a href="#jogos">Jogos</a></li>
+    <li><a href="#como">Como Funciona</a></li>
+    <li><a href="#discord" class="nav-cta">Entrar no Discord</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="badge-top"><span></span> Servidor Oficial — Vendas de Atividades</div>
+  <div class="hero-icon">◈</div>
+  <h1>
+    <span class="line1">ATIVIDADES</span>
+    <span class="line2">ROBLOX</span>
+  </h1>
+  <p class="hero-sub">Vendas de Atividades</p>
+  <div class="cta-group">
+    <a href="https://discord.gg/5gp7HyzGwx" target="_blank" class="btn-primary">
+      🎮 Entrar no Discord
+    </a>
+    <a href="#jogos" class="btn-secondary">
+      ✦ Ver Jogos
+    </a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-icon">🛡️</div>
+    <span class="stat-value">100%</span>
+    <span class="stat-label">Atividades Seguras</span>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:0.1s">
+    <div class="stat-icon">⚡</div>
+    <span class="stat-value">RÁPIDA</span>
+    <span class="stat-label">Entrega Expressa</span>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:0.2s">
+    <div class="stat-icon">🎯</div>
+    <span class="stat-value">6+</span>
+    <span class="stat-label">Jogos Disponíveis</span>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:0.3s">
+    <div class="stat-icon">🎧</div>
+    <span class="stat-value">24/7</span>
+    <span class="stat-label">Suporte Online</span>
+  </div>
+</div>
+
+<!-- JOGOS -->
+<section class="games-section" id="jogos">
+  <div class="section-header reveal">
+    <div class="section-tag">Catálogo</div>
+    <h2 class="section-title">JOGOS <em>DISPONÍVEIS</em></h2>
+  </div>
+  <div class="divider reveal"><span>◆</span></div>
+
+  <div class="games-grid">
+
+    <div class="game-card reveal">
+      <span class="game-num">01 — TOWER DEFENSE</span>
+      <span class="game-emoji">🗼</span>
+      <div class="game-title">Universal Tower Defense X</div>
+      <p class="game-desc">Conquiste mapas desafiadores, desbloqueie unidades lendárias e avance no ranking com nossas atividades exclusivas para UTDX.</p>
+      <span class="game-tag">Disponível</span>
+    </div>
+
+    <div class="game-card reveal" style="transition-delay:0.08s">
+      <span class="game-num">02 — ANIME</span>
+      <span class="game-emoji">⚔️</span>
+      <div class="game-title">Anime Vanguards</div>
+      <p class="game-desc">Evolua seus personagens favoritos de animes, domine batalhas épicas e colete os units mais raros com nosso suporte dedicado.</p>
+      <span class="game-tag">Disponível</span>
+    </div>
+
+    <div class="game-card reveal" style="transition-delay:0.16s">
+      <span class="game-num">03 — PIRATA</span>
+      <span class="game-emoji">🍎</span>
+      <div class="game-title">Blox Fruits</div>
+      <p class="game-desc">Farme frutas do diabo poderosas, suba de nível rapidamente e explore o Grand Line com atividades personalizadas para o BF.</p>
+      <span class="game-tag">Disponível</span>
+    </div>
+
+    <div class="game-card reveal" style="transition-delay:0.08s">
+      <span class="game-num">04 — ANIME RPG</span>
+      <span class="game-emoji">🌟</span>
+      <div class="game-title">Anime Story 2</div>
+      <p class="game-desc">Viva a história dos seus animes preferidos, desbloqueie poderes únicos e torne-se o mais forte do servidor com nossa ajuda.</p>
+      <span class="game-tag">Disponível</span>
+    </div>
+
+    <div class="game-card reveal" style="transition-delay:0.16s">
+      <span class="game-num">05 — DEFENSE</span>
+      <span class="game-emoji">🌠</span>
+      <div class="game-title">All Star Tower Defense</div>
+      <p class="game-desc">Consiga as unidades 6 estrelas mais desejadas, complete missões impossíveis e acumule gemas com nossas atividades para ASTD.</p>
+      <span class="game-tag">Disponível</span>
+    </div>
+
+    <div class="game-card reveal" style="transition-delay:0.24s">
+      <span class="game-num">06 — LEGACY</span>
+      <span class="game-emoji">👑</span>
+      <div class="game-title">King Legacy</div>
+      <p class="game-desc">Domine os mares do King Legacy, colete as frutas mais raras e alcance o topo do ranking com nossas atividades especializadas.</p>
+      <span class="game-tag">Disponível</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div class="section-header reveal">
+    <div class="section-tag">Por Que Nós</div>
+    <h2 class="section-title">NOSSOS <em>DIFERENCIAIS</em></h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <span class="feature-icon">🛡️</span>
+      <div class="feature-title">100% Seguro</div>
+      <p class="feature-desc">Trabalhamos com métodos seguros que protegem sua conta em todos os jogos. Sem riscos, sem bans.</p>
+    </div>
+    <div class="feature-card reveal" style="transition-delay:0.1s">
+      <span class="feature-icon">⚡</span>
+      <div class="feature-title">Entrega Rápida</div>
+      <p class="feature-desc">Iniciamos suas atividades rapidamente após a confirmação. Seu tempo é precioso — respeitamos isso.</p>
+    </div>
+    <div class="feature-card reveal" style="transition-delay:0.2s">
+      <span class="feature-icon">🤝</span>
+      <div class="feature-title">Confiança Total</div>
+      <p class="feature-desc">Dezenas de clientes satisfeitos comprovam nossa seriedade. Veja os feedbacks no nosso servidor.</p>
+    </div>
+    <div class="feature-card reveal" style="transition-delay:0.3s">
+      <span class="feature-icon">🎧</span>
+      <div class="feature-title">Suporte 24/7</div>
+      <p class="feature-desc">Nossa equipe está sempre online para atender você. Qualquer dúvida, estamos aqui para ajudar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="como">
+  <div class="section-header reveal">
+    <div class="section-tag">Processo</div>
+    <h2 class="section-title">COMO <em>FUNCIONA</em></h2>
+  </div>
+  <div class="steps-list">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <h3>Entre no Discord</h3>
+        <p>Acesse nosso servidor clicando no link abaixo. Lá você encontra todos os detalhes sobre os jogos, preços e como realizar sua compra.</p>
+      </div>
+    </div>
+    <div class="step reveal" style="transition-delay:0.1s">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <h3>Escolha Sua Atividade</h3>
+        <p>Selecione o jogo e a atividade desejada entre Universal Tower Defense X, Anime Vanguards, Blox Fruits, Anime Story 2, All Star Tower Defense ou King Legacy.</p>
+      </div>
+    </div>
+    <div class="step reveal" style="transition-delay:0.2s">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <h3>Confirme o Pedido</h3>
+        <p>Combine os detalhes com nossa equipe. Pagamento simples e transparente, com confirmação imediata após o processo.</p>
+      </div>
+    </div>
+    <div class="step reveal" style="transition-delay:0.3s">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <h3>Aproveite os Resultados</h3>
+        <p>Nossa equipe executa a atividade com segurança e agilidade. Você recebe tudo pronto para dominar o jogo!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCORD CTA -->
+<section class="discord-section" id="discord">
+  <div class="discord-card reveal">
+    <span class="discord-logo">💬</span>
+    <h2 class="discord-title">SEU SUCESSO NO ROBLOX,<br>A GENTE FAZ ACONTECER</h2>
+    <p class="discord-sub">
+      Junte-se ao nosso servidor e tenha acesso às melhores atividades para os maiores jogos do Roblox. Segurança, confiança e agilidade em um só lugar.
+    </p>
+    <a href="https://discord.gg/5gp7HyzGwx" target="_blank" class="btn-discord">
+      Entrar no Servidor — Discord
+    </a>
+    <p class="discord-note">discord.gg/5gp7HyzGwx</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">ATIVIDADES ROBLOX</div>
+  <p class="footer-tagline">Vendas de Atividades · Confiança e Compromisso</p>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+
+  // Lightning flicker effect
+  setInterval(() => {
+    const card = document.querySelector('.bg-lightning');
+    if (!card) return;
+    card.style.opacity = 0.85 + Math.random() * 0.15;
+    setTimeout(() => card.style.opacity = 1, 80);
+  }, 3000 + Math.random() * 2000);
+</script>
+</body>
+</html>
